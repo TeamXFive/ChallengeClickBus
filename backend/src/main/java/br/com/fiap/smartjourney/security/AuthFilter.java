@@ -19,7 +19,7 @@ import java.security.Principal;
 public class AuthFilter implements ContainerRequestFilter {
 
     public static final String DEVICE_KEY =
-            System.getenv().getOrDefault("DEVICE_KEY", "smartjourney-iot-2026");
+            System.getenv().getOrDefault("DEVICE_KEY", "smartjourney-device-2026");
 
     @Override
     public void filter(ContainerRequestContext request) {
@@ -29,8 +29,8 @@ public class AuthFilter implements ContainerRequestFilter {
         if (method.equals("OPTIONS") || path.startsWith("auth/login")) {
             return;
         }
-        // Catracas, leitores e contadores não fazem login: usam uma chave própria do dispositivo
-        if (method.equals("POST") && path.startsWith("iot/")) {
+        // Catracas, leitores de embarque e contadores não fazem login: usam uma chave própria do dispositivo
+        if (method.equals("POST") && path.startsWith("devices/")) {
             if (!DEVICE_KEY.equals(request.getHeaderString("X-Device-Key"))) {
                 abort(request, "Chave do dispositivo inválida");
             }

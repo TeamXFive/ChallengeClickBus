@@ -14,10 +14,9 @@ import br.com.fiap.smartjourney.repository.TicketRepository;
 import br.com.fiap.smartjourney.repository.TripRepository;
 
 import java.sql.SQLException;
-import java.text.Normalizer;
 
-// Eventos que chegam dos dispositivos do terminal (via Node-RED)
-public class IotService {
+// Eventos que chegam dos equipamentos do terminal
+public class DeviceService {
 
     private final SensorRepository sensorRepository = new SensorRepository();
     private final TicketRepository ticketRepository = new TicketRepository();
@@ -33,7 +32,7 @@ public class IotService {
 
         Ticket ticket = ticketRepository.findByCode(code);
         if (ticket == null) {
-            return reject(code, null, "NOT_FOUND", "Passagem não encontrada", "PASSAGEM", "INVALIDA");
+            return reject(code, null, "NOT_FOUND", "Passagem não encontrada");
         }
         Trip trip = tripRepository.findById(ticket.tripId());
         String firstName = ticket.passengerName().split(" ")[0];
@@ -45,26 +44,23 @@ public class IotService {
             sensorRepository.insertGateEvent(sensor.id(), ticket.id());
             return new GateResult(true, code, ticket.passengerName(), "ENTRY",
                     "Bem-vindo(a), " + firstName + "! Embarque na plataforma " + trip.platformNumber()
-                            + ", saída às " + trip.departureTime() + ".",
-                    lcd("Ola, " + firstName + "!"), lcd("Plat " + trip.platformNumber() + "  " + trip.departureTime()));
+                            + ", saída às " + trip.departureTime() + ".");
         }
         if (sensor.sensorType().equals("BOARDING_GATE")) {
             if (ticket.isBoarded()) {
-                return reject(code, ticket.passengerName(), "ALREADY_USED", "Passagem já utilizada", "PASSAGEM", "JA UTILIZADA");
+                return reject(code, ticket.passengerName(), "ALREADY_USED", "Passagem já utilizada");
             }
             if (trip.platformId() != sensor.platformId()) {
                 return reject(code, ticket.passengerName(), "WRONG_PLATFORM",
-                        "Plataforma errada: o embarque é na plataforma " + trip.platformNumber(),
-                        "PLAT. ERRADA", "Va para a " + trip.platformNumber());
+                        "Plataforma errada: o embarque é na plataforma " + trip.platformNumber());
             }
             if (ContextEngine.minutesLeft(trip, java.time.LocalDateTime.now()) <= 0) {
-                return reject(code, ticket.passengerName(), "DEPARTED", "Este ônibus já partiu", "ONIBUS", "JA PARTIU");
+                return reject(code, ticket.passengerName(), "DEPARTED", "Este ônibus já partiu");
             }
             ticketRepository.markBoarded(ticket.id());
             sensorRepository.insertGateEvent(sensor.id(), ticket.id());
             return new GateResult(true, code, ticket.passengerName(), "BOARDED",
-                    "Embarque confirmado. Poltrona " + ticket.seat() + ". Boa viagem, " + firstName + "!",
-                    lcd("EMBARQUE OK"), lcd("Poltrona " + ticket.seat()));
+                    "Embarque confirmado. Poltrona " + ticket.seat() + ". Boa viagem, " + firstName + "!");
         }
         throw ApiException.badRequest("O sensor " + sensor.code() + " não é uma catraca nem um leitor de embarque");
     }
@@ -98,13 +94,7 @@ public class IotService {
         return sensor;
     }
 
-    private static GateResult reject(String code, String name, String event, String message, String l1, String l2) {
-        return new GateResult(false, code, name, event, message, lcd(l1), lcd(l2));
-    }
-
-    // O display 16x2 não mostra acentos: tira os acentos e corta em 16 caracteres
-    static String lcd(String text) {
-        String plain = Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
-        return plain.length() > 16 ? plain.substring(0, 16) : plain;
+    private static GateResult reject(String code, String name, String event, String message) {
+        return new GateResult(false, code, name, event, message);
     }
 }

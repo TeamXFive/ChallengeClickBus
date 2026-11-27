@@ -6,7 +6,7 @@ import br.com.fiap.smartjourney.dto.Responses.GateResult;
 import br.com.fiap.smartjourney.exception.ApiException;
 import br.com.fiap.smartjourney.model.Position;
 import br.com.fiap.smartjourney.repository.PositionRepository;
-import br.com.fiap.smartjourney.service.IotService;
+import br.com.fiap.smartjourney.service.DeviceService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,9 +16,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 // Usa o banco H2 com a carga inicial: a passagem CB-26-0001 (Ana) embarca na plataforma 12
-class IotServiceTest {
+class DeviceServiceTest {
 
-    private final IotService service = new IotService();
+    private final DeviceService service = new DeviceService();
 
     @BeforeEach
     void resetDatabase() {
@@ -36,7 +36,7 @@ class IotServiceTest {
     void entryGatePutsPassengerInsideTheTerminal() throws Exception {
         GateResult result = gate("GATE-A-01", "CB-26-0001");
         assertTrue(result.ok());
-        assertTrue(result.line2().startsWith("Plat 12"));
+        assertTrue(result.message().contains("plataforma 12"));
         Position position = new PositionRepository().findByTicket(1);
         assertTrue(position.inTerminal());
         assertEquals("GATE", position.source());
@@ -55,7 +55,7 @@ class IotServiceTest {
         GateResult result = gate("BRD-P31-01", "CB-26-0001");
         assertFalse(result.ok());
         assertEquals("WRONG_PLATFORM", result.event());
-        assertEquals("Va para a 12", result.line2());
+        assertTrue(result.message().endsWith("plataforma 12"));
     }
 
     @Test

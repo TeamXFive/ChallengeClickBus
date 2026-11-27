@@ -18,11 +18,11 @@ O Smart Journey é uma camada que conecta passageiro, aplicativo e terminal em t
 
 | Passo | O que acontece | Quem faz no MVP |
 |---|---|---|
-| **Chegou** | O terminal detecta a presença do passageiro | Catraca da entrada (ESP32) lê o QR Code da passagem |
+| **Chegou** | O terminal detecta a presença do passageiro | A catraca da entrada lê o QR Code da passagem e avisa a API |
 | **Entende** | Cruza viagem, localização e fluxo do terminal | API com os dados da passagem, a posição do passageiro e os contadores de pessoas |
 | **Prevê** | Calcula o Boarding Risk, o risco de perder o embarque | Motor de contexto da API |
 | **Orienta** | Mostra a melhor rota até a plataforma e avisa a operação | App do passageiro e painel da operação |
-| **Confirma** | Fecha o ciclo no embarque | Leitor de QR Code na plataforma (ESP32) |
+| **Confirma** | Fecha o ciclo no embarque | O leitor de QR Code da plataforma confirma o embarque na API |
 
 ## Boarding Risk
 
@@ -48,12 +48,13 @@ O MVP usa a planta do **Terminal Rodoviário Tietê**, em São Paulo, montada a 
 
 | Parte | Tecnologia | O que faz |
 |---|---|---|
-| Banco de dados | H2 (SQL) | 12 tabelas: terminal, setores, plataformas, viagens, passagens, posições, sensores, leituras, catracas e avisos |
-| API REST | Java, Jersey (JAX-RS), Grizzly, JDBC | Login com perfis, jornada do passageiro com risco e rota, painel da operação, eventos IoT |
+| Banco de dados | H2 (SQL) | 12 tabelas: terminal, setores, plataformas, viagens, passagens, posições, equipamentos, leituras, catracas e avisos |
+| API REST | Java, Jersey (JAX-RS), Grizzly, JDBC | Login com perfis, jornada do passageiro com risco e rota, painel da operação e integração com catracas, leitores de embarque e contadores de pessoas do terminal |
 | App Android | Kotlin, Jetpack Compose, Retrofit | Passageiro: viagem, risco, rota em passos até a plataforma, QR Code, avisos. Operação: terminal ao vivo, passageiros em risco, recomendações |
-| IoT | ESP32 no Wokwi, MQTT, Node-RED | Catraca de entrada, leitor de embarque e contadores de pessoas |
 
 **Perfis:** passageiro (usa o app para embarcar) e operador do terminal (acompanha o painel e manda avisos).
+
+**Equipamentos do terminal:** catracas, leitores de embarque e contadores de pessoas enviam seus eventos para a API com uma chave própria de dispositivo. No MVP, esses eventos são simulados pela coleção do Postman.
 
 ## Fora do escopo do MVP
 

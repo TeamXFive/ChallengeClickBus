@@ -72,9 +72,7 @@ public class Responses {
                             List<Recommendation> recommendations, List<Notice> recentNotices) {
     }
 
-    // line1 e line2 cabem no display LCD 16x2 da catraca
-    public record GateResult(boolean ok, String ticketCode, String passengerName, String event, String message,
-                             String line1, String line2) {
+    public record GateResult(boolean ok, String ticketCode, String passengerName, String event, String message) {
     }
 
     public record FlowResult(String sensorCode, int peopleCount, int capacity, int occupancyPct) {

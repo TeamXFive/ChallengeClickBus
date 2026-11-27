@@ -3,7 +3,7 @@ package br.com.fiap.smartjourney.controller;
 import br.com.fiap.smartjourney.dto.Requests;
 import br.com.fiap.smartjourney.dto.Responses.FlowResult;
 import br.com.fiap.smartjourney.dto.Responses.GateResult;
-import br.com.fiap.smartjourney.service.IotService;
+import br.com.fiap.smartjourney.service.DeviceService;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -13,19 +13,20 @@ import jakarta.ws.rs.core.Response;
 
 import java.sql.SQLException;
 
-// Recebe os eventos dos dispositivos do terminal. Protegido pela chave X-Device-Key (ver AuthFilter).
-@Path("/iot")
+// Recebe os eventos dos equipamentos do terminal (catracas, leitores de embarque e contadores).
+// Protegido pela chave X-Device-Key (ver AuthFilter).
+@Path("/devices")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-public class IotController {
+public class DeviceController {
 
-    private final IotService iotService = new IotService();
+    private final DeviceService deviceService = new DeviceService();
 
-    // Passagem recusada também devolve as linhas do display, para a catraca mostrar o motivo
+    // Passagem recusada devolve 404/409 com o motivo, para a catraca mostrar ao passageiro
     @POST
     @Path("/gate-events")
     public Response gateEvent(Requests.GateEvent req) throws SQLException {
-        GateResult result = iotService.gateEvent(req);
+        GateResult result = deviceService.gateEvent(req);
         int status = result.ok() ? 200 : "NOT_FOUND".equals(result.event()) ? 404 : 409;
         return Response.status(status).entity(result).build();
     }
@@ -33,7 +34,7 @@ public class IotController {
     @POST
     @Path("/flow-readings")
     public Response flowReading(Requests.FlowReading req) throws SQLException {
-        FlowResult result = iotService.flowReading(req);
+        FlowResult result = deviceService.flowReading(req);
         return Response.status(Response.Status.CREATED).entity(result).build();
     }
 }

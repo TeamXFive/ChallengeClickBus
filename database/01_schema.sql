@@ -128,7 +128,7 @@ CREATE TABLE passenger_positions (
     CONSTRAINT fk_positions_sector FOREIGN KEY (sector_id) REFERENCES sectors (id)
 );
 
--- Dispositivos IoT do terminal (ESP32):
+-- Equipamentos do terminal que avisam a API:
 -- ENTRY_GATE: catraca da entrada, detecta que o passageiro chegou
 -- BOARDING_GATE: leitor de QR Code na plataforma, confirma o embarque
 -- PEOPLE_COUNTER: contador de pessoas de um setor ou plataforma
