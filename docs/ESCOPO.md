@@ -38,7 +38,7 @@ risco = 100 / (1 + e^(folga / 2,5))
 - **Fila:** acima de 60% de lotação da plataforma, cada 10 pontos percentuais somam 1,5 min.
 - **Faixas:** baixo (abaixo de 40%), médio (de 40% a 69%) e alto (70% ou mais). Folga zero dá 50%. Faltando 3 minutos de folga, o risco passa de 75%.
 
-A fórmula é explicável de propósito: o app mostra ao passageiro o porquê do número ("você está a 700 m do terminal", "plataforma 12 com 82% de lotação"). Com dados reais de um terminal piloto, os pesos podem ser ajustados por um modelo treinado com o histórico de embarques.
+A fórmula é explicável de propósito: o app mostra ao passageiro o porquê do número ("você está a 600 m do terminal", "plataforma 12 com 82% de lotação"). Com dados reais de um terminal piloto, os pesos podem ser ajustados por um modelo treinado com o histórico de embarques.
 
 ## Terminal piloto
 

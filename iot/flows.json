@@ -1,0 +1,264 @@
+[
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "Smart Journey - terminal para API",
+    "disabled": false,
+    "info": "Recebe os eventos do ESP32 (Wokwi) via MQTT, envia para a API Smart Journey e devolve a resposta ao display da catraca."
+  },
+  {
+    "id": "gateIn",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "Catraca e leitor de embarque",
+    "topic": "fiap/3esoa/smartjourney/gate",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "broker1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 100,
+    "wires": [
+      [
+        "gateHeaders",
+        "gateDebug"
+      ]
+    ]
+  },
+  {
+    "id": "gateHeaders",
+    "type": "function",
+    "z": "tab1",
+    "name": "Chave do dispositivo",
+    "func": "// A API só aceita eventos de dispositivos com a chave X-Device-Key\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"X-Device-Key\": \"smartjourney-iot-2026\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 100,
+    "wires": [
+      [
+        "gatePost"
+      ]
+    ]
+  },
+  {
+    "id": "gatePost",
+    "type": "http request",
+    "z": "tab1",
+    "name": "POST /iot/gate-events",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://localhost:8080/iot/gate-events",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 650,
+    "y": 100,
+    "wires": [
+      [
+        "gateDisplay"
+      ]
+    ]
+  },
+  {
+    "id": "gateDisplay",
+    "type": "function",
+    "z": "tab1",
+    "name": "Resposta para o display",
+    "func": "// A API devolve { ok, line1, line2, message } também quando recusa a passagem (404/409).\n// Qualquer outra resposta vira um aviso genérico no display.\nconst p = msg.payload || {};\nconst ok = msg.statusCode === 200 && p.ok === true;\nnode.status({ fill: ok ? 'green' : 'red', shape: 'dot', text: p.message || ('HTTP ' + msg.statusCode) });\nmsg.payload = {\n    ok: ok,\n    line1: p.line1 || 'ERRO NA LEITURA',\n    line2: p.line2 || 'Procure ajuda'\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 890,
+    "y": 100,
+    "wires": [
+      [
+        "displayOut",
+        "displayDebug"
+      ]
+    ]
+  },
+  {
+    "id": "displayOut",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "Display da catraca",
+    "topic": "fiap/3esoa/smartjourney/display",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker1",
+    "x": 1130,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "gateDebug",
+    "type": "debug",
+    "z": "tab1",
+    "name": "Passagem lida",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 410,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "displayDebug",
+    "type": "debug",
+    "z": "tab1",
+    "name": "Mostrado no display",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1130,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "flowIn",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "Contadores de pessoas",
+    "topic": "fiap/3esoa/smartjourney/flow",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "broker1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 260,
+    "wires": [
+      [
+        "flowHeaders"
+      ]
+    ]
+  },
+  {
+    "id": "flowHeaders",
+    "type": "function",
+    "z": "tab1",
+    "name": "Chave do dispositivo",
+    "func": "// A API só aceita eventos de dispositivos com a chave X-Device-Key\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"X-Device-Key\": \"smartjourney-iot-2026\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 260,
+    "wires": [
+      [
+        "flowPost"
+      ]
+    ]
+  },
+  {
+    "id": "flowPost",
+    "type": "http request",
+    "z": "tab1",
+    "name": "POST /iot/flow-readings",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://localhost:8080/iot/flow-readings",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 650,
+    "y": 260,
+    "wires": [
+      [
+        "flowStatus"
+      ]
+    ]
+  },
+  {
+    "id": "flowStatus",
+    "type": "function",
+    "z": "tab1",
+    "name": "Lotação calculada",
+    "func": "// Mostra no nó a lotação que a API calculou\nconst p = msg.payload || {};\nif (p.sensorCode) {\n    node.status({ fill: p.occupancyPct >= 80 ? 'red' : p.occupancyPct >= 60 ? 'yellow' : 'green', shape: 'dot',\n                  text: p.sensorCode + ': ' + p.peopleCount + ' pessoas (' + p.occupancyPct + '%)' });\n}\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 890,
+    "y": 260,
+    "wires": [
+      [
+        "flowDebug"
+      ]
+    ]
+  },
+  {
+    "id": "flowDebug",
+    "type": "debug",
+    "z": "tab1",
+    "name": "Resposta da API",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1110,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "broker1",
+    "type": "mqtt-broker",
+    "name": "HiveMQ público",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true
+  }
+]
