@@ -74,7 +74,7 @@ INSERT INTO tickets (code, user_id, trip_id, seat, status, boarded_at) VALUES
 -- Felipe (passagem 6) não compartilhou localização. Lucas e Marina já embarcaram.
 INSERT INTO passenger_positions (ticket_id, in_terminal, sector_id, distance_to_terminal_m, source, updated_at) VALUES
 (1, FALSE, NULL, 700, 'APP', LOCALTIMESTAMP),
-(2, TRUE, 1, NULL, 'GATE', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
+(2, TRUE, 3, NULL, 'APP', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
 (3, TRUE, 2, NULL, 'APP', DATEADD(MINUTE, -2, LOCALTIMESTAMP)),
 (4, TRUE, 5, NULL, 'APP', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
 (5, FALSE, NULL, 1500, 'APP', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
