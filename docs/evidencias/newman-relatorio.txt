@@ -1,0 +1,96 @@
+newman
+Smart Journey API
+❏ 1. Login
+↳ Login da passageira (Ana)
+  POST http://localhost:8080/auth/login [200 OK, 418B, 163ms]
+  ✓  status 200
+↳ Login da operação do terminal
+  POST http://localhost:8080/auth/login [200 OK, 445B, 34ms]
+  ✓  status 200
+↳ Senha errada
+  POST http://localhost:8080/auth/login [401 Unauthorized, 332B, 19ms]
+  ✓  status 401
+❏ 2. Passageiro
+↳ Jornada: viagem, Boarding Risk e rota
+  GET http://localhost:8080/me/journey [200 OK, 1.48kB, 30ms]
+  ✓  status 200
+  ✓  tem risco e rota
+↳ Planta do terminal (setores e plataformas)
+  GET http://localhost:8080/terminal [200 OK, 2.34kB, 9ms]
+  ✓  status 200
+↳ Passageira chega ao saguão central
+  PUT http://localhost:8080/me/position [200 OK, 1.33kB, 11ms]
+  ✓  status 200
+  ✓  risco recalculado
+↳ Setor inexistente
+  PUT http://localhost:8080/me/position [400 Bad Request, 346B, 5ms]
+  ✓  status 400
+↳ Passageiro não acessa o painel da operação
+  GET http://localhost:8080/operator/dashboard [403 Forbidden, 317B, 3ms]
+  ✓  status 403
+❏ 3. Equipamentos do terminal
+↳ Catraca do metrô lê o QR Code (Chegou)
+  POST http://localhost:8080/devices/gate-events [200 OK, 433B, 6ms]
+  ✓  status 200
+↳ Contador da plataforma 12: 45 pessoas
+  POST http://localhost:8080/devices/flow-readings [201 Created, 353B, 5ms]
+  ✓  status 201
+↳ Leitor da plataforma errada recusa
+  POST http://localhost:8080/devices/gate-events [409 Conflict, 433B, 3ms]
+  ✓  status 409
+↳ Leitor da plataforma 12 confirma o embarque
+  POST http://localhost:8080/devices/gate-events [200 OK, 422B, 3ms]
+  ✓  status 200
+  ✓  embarcou
+↳ Passagem já usada
+  POST http://localhost:8080/devices/gate-events [409 Conflict, 404B, 3ms]
+  ✓  status 409
+↳ Passagem inexistente
+  POST http://localhost:8080/devices/gate-events [404 Not Found, 374B, 3ms]
+  ✓  status 404
+↳ Sem a chave do equipamento
+  POST http://localhost:8080/devices/flow-readings [401 Unauthorized, 337B, 1ms]
+  ✓  status 401
+❏ 4. Operação do terminal
+↳ Painel ao vivo com recomendações
+  GET http://localhost:8080/operator/dashboard [200 OK, 3.77kB, 15ms]
+  ✓  status 200
+  ✓  tem recomendações
+↳ Próximas partidas
+  GET http://localhost:8080/trips [200 OK, 1.21kB, 4ms]
+  ✓  status 200
+↳ Mudança de plataforma e atraso (avisa os passageiros)
+  PUT http://localhost:8080/trips/2 [200 OK, 454B, 7ms]
+  ✓  status 200
+  ✓  nova plataforma
+↳ Aviso para o setor B
+  POST http://localhost:8080/notices [201 Created, 372B, 4ms]
+  ✓  status 201
+↳ Aviso com HTML é recusado
+  POST http://localhost:8080/notices [400 Bad Request, 378B, 1ms]
+  ✓  status 400
+↳ Avisos enviados
+  GET http://localhost:8080/notices [200 OK, 700B, 3ms]
+  ✓  status 200
+↳ Apagar aviso
+  DELETE http://localhost:8080/notices/4 [204 No Content, 228B, 3ms]
+  ✓  status 204
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                22 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                22 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                27 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 577ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 10.81kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 15ms [min: 1ms, max: 163ms, s.d.: 33ms] │
+└────────────────────────────────────────────────────────────────┘
