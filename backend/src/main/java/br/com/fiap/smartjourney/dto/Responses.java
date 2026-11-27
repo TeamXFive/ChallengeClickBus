@@ -35,10 +35,11 @@ public class Responses {
     public record RiskView(Integer score, String level, List<String> factors, String recommendation) {
     }
 
-    public record RouteStep(String label, int distanceM) {
+    // turn: START, STRAIGHT, LEFT ou RIGHT (o app mostra a seta)
+    public record RouteStep(String turn, String label, int distanceM) {
     }
 
-    // sectorIds: caminho no mapa, do setor de partida até o setor da plataforma
+    // sectorIds: setores do caminho, do de partida até o da plataforma
     public record RouteView(List<RouteStep> steps, List<Integer> sectorIds, int platformId,
                             int distanceM, int walkMinutes) {
     }

@@ -52,7 +52,7 @@ class IotServiceTest {
 
     @Test
     void boardingGateRefusesWrongPlatform() throws Exception {
-        GateResult result = gate("BRD-P05-01", "CB-26-0001");
+        GateResult result = gate("BRD-P31-01", "CB-26-0001");
         assertFalse(result.ok());
         assertEquals("WRONG_PLATFORM", result.event());
         assertEquals("Va para a 12", result.line2());

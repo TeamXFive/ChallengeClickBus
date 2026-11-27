@@ -31,7 +31,7 @@ class RoutePlannerTest {
         both(links, 2, 4, 50);
         both(links, 1, 3, 60);
         both(links, 3, 4, 60);
-        return TerminalSnapshot.of(new Terminal(1, "Teste", "Santos", "SP", 0, 0), sectors,
+        return TerminalSnapshot.of(new Terminal(1, "Teste", "São Paulo", "SP", 0, 0), sectors,
                 List.of(PLATFORM), links, counts);
     }
 

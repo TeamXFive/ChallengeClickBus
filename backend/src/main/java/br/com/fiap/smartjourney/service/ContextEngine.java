@@ -66,7 +66,6 @@ public final class ContextEngine {
         }
 
         // Rota: quem está fora do terminal começa pela entrada
-        List<RouteStep> steps = new ArrayList<>();
         int outsideMeters = 0;
         int startSectorId;
         if (position.inTerminal()) {
@@ -74,15 +73,10 @@ public final class ContextEngine {
         } else {
             outsideMeters = position.distanceToTerminalM();
             startSectorId = terminal.entrance().id();
-            steps.add(new RouteStep("Chegue à " + terminal.entrance().name().toLowerCase(), outsideMeters));
         }
         RoutePlanner.Route route = RoutePlanner.plan(terminal, startSectorId, platform);
-        List<Integer> path = route.sectorIds();
-        for (int i = 1; i < path.size(); i++) {
-            Sector s = terminal.sector(path.get(i));
-            steps.add(new RouteStep("Siga por " + s.label(), linkDistance(terminal, path.get(i - 1), path.get(i))));
-        }
-        steps.add(new RouteStep("Embarque na " + platformName, platform.distanceFromSectorM()));
+        List<RouteStep> steps = steps(terminal, route.sectorIds(), platform, outsideMeters,
+                !position.inTerminal() || terminal.sector(startSectorId).entrance());
 
         int totalMeters = outsideMeters + route.distanceM();
         double walk = BoardingRisk.walkMinutes(totalMeters);
@@ -116,8 +110,52 @@ public final class ContextEngine {
                     : "Você está no horário. O embarque já está aberto na " + platformName + ".";
         };
 
-        RouteView routeView = new RouteView(steps, path, platform.id(), totalMeters, (int) Math.ceil(walk));
+        RouteView routeView = new RouteView(steps, route.sectorIds(), platform.id(), totalMeters, (int) Math.ceil(walk));
         return new Assessment(tripView, new RiskView(score, level, factors, recommendation), routeView, left);
+    }
+
+    // Instruções passo a passo. Quem acabou de entrar anda da entrada para o meio do terminal,
+    // então já dá para dizer se a próxima curva é à direita ou à esquerda.
+    static List<RouteStep> steps(TerminalSnapshot terminal, List<Integer> path, Platform platform,
+                                 int outsideMeters, boolean enteringTerminal) {
+        List<RouteStep> steps = new ArrayList<>();
+        if (outsideMeters > 0) {
+            steps.add(new RouteStep(Directions.START, "Caminhe até o " + terminal.entrance().name(), outsideMeters));
+        }
+        double[] heading = enteringTerminal ? intoTerminal(terminal) : null;
+        for (int i = 1; i < path.size(); i++) {
+            Sector from = terminal.sector(path.get(i - 1));
+            Sector to = terminal.sector(path.get(i));
+            double[] v = Directions.vector(from.mapX(), from.mapY(), to.mapX(), to.mapY());
+            String turn = Directions.turn(heading, v);
+            String label = switch (turn) {
+                case Directions.STRAIGHT -> "Siga em frente até o setor ";
+                case Directions.LEFT -> "Vire à esquerda para o setor ";
+                case Directions.RIGHT -> "Vire à direita para o setor ";
+                default -> "Vá até o setor ";
+            };
+            steps.add(new RouteStep(turn, label + to.code() + " (" + to.name() + ")", linkDistance(terminal, from.id(), to.id())));
+            heading = v;
+        }
+        Sector last = terminal.sector(path.get(path.size() - 1));
+        String turn = Directions.turn(heading, Directions.vector(last.mapX(), last.mapY(), platform.mapX(), platform.mapY()));
+        String name = "plataforma " + platform.number();
+        String label = switch (turn) {
+            case Directions.STRAIGHT -> "Siga em frente até a " + name;
+            case Directions.LEFT -> "A " + name + " fica à sua esquerda";
+            case Directions.RIGHT -> "A " + name + " fica à sua direita";
+            default -> "Vá até a " + name;
+        };
+        steps.add(new RouteStep(turn, label, platform.distanceFromSectorM()));
+        return steps;
+    }
+
+    // Direção de quem acabou de entrar: da entrada para o centro da planta
+    private static double[] intoTerminal(TerminalSnapshot terminal) {
+        Sector entrance = terminal.entrance();
+        double x = terminal.sectors().values().stream().mapToInt(Sector::mapX).average().orElse(50);
+        double y = terminal.sectors().values().stream().mapToInt(Sector::mapY).average().orElse(50);
+        return new double[]{x - entrance.mapX(), y - entrance.mapY()};
     }
 
     // Texto curto para o passageiro: "9 min", "menos de 1 min"

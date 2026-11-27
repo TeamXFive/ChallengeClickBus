@@ -4,36 +4,39 @@
 -- Empresas e passageiros são fictícios.
 
 INSERT INTO terminals (name, city, state, latitude, longitude) VALUES
-('Terminal Rodoviário de Santos', 'Santos', 'SP', -23.933600, -46.325600);
+('Terminal Rodoviário Tietê', 'São Paulo', 'SP', -23.516200, -46.625400);
 
--- Planta simplificada do terminal: entrada à esquerda, plataformas à direita
+-- Planta baseada na sinalização pública do terminal: quem chega pelo Metrô Portuguesa-Tietê
+-- entra pelo sul (embaixo na planta) e anda para o norte até o saguão central. Dali saem a ala oeste
+-- (plataformas 01 a 25), a ala leste (26 a 50) e, ao norte, as bilheterias e o embarque das plataformas 51 a 72.
 INSERT INTO sectors (terminal_id, code, name, capacity, is_entrance, map_x, map_y) VALUES
-(1, 'A', 'Entrada principal', 150, TRUE, 10, 50),
-(1, 'B', 'Praça de alimentação', 120, FALSE, 38, 28),
-(1, 'C', 'Guichês e bagagem', 100, FALSE, 38, 72),
-(1, 'D', 'Corredor das plataformas 1 a 10', 100, FALSE, 66, 22),
-(1, 'E', 'Corredor das plataformas 11 a 20', 100, FALSE, 66, 78);
+(1, 'A', 'Acesso do Metrô Portuguesa-Tietê', 200, TRUE, 50, 92),
+(1, 'B', 'Saguão central', 300, FALSE, 50, 65),
+(1, 'C', 'Bilheterias', 200, FALSE, 50, 32),
+(1, 'D', 'Ala oeste, plataformas 01 a 25', 150, FALSE, 12, 55),
+(1, 'E', 'Ala leste, plataformas 26 a 50', 150, FALSE, 88, 55),
+(1, 'F', 'Embarque das plataformas 51 a 72', 120, FALSE, 50, 8);
 
 -- Caminhos nos dois sentidos
 INSERT INTO sector_links (from_sector_id, to_sector_id, distance_m) VALUES
-(1, 2, 60), (2, 1, 60),
-(1, 3, 70), (3, 1, 70),
-(2, 3, 50), (3, 2, 50),
-(2, 4, 70), (4, 2, 70),
-(3, 5, 70), (5, 3, 70),
-(2, 5, 110), (5, 2, 110),
-(3, 4, 110), (4, 3, 110),
-(4, 5, 90), (5, 4, 90);
+(1, 2, 90), (2, 1, 90),
+(2, 3, 110), (3, 2, 110),
+(2, 4, 160), (4, 2, 160),
+(2, 5, 160), (5, 2, 160),
+(3, 6, 50), (6, 3, 50),
+(3, 4, 170), (4, 3, 170),
+(3, 5, 170), (5, 3, 170);
 
+-- As plataformas das alas ficam no piso de baixo, pelas escadas rolantes das pontas
 INSERT INTO platforms (terminal_id, number, sector_id, distance_from_sector_m, capacity, map_x, map_y) VALUES
-(1, 5, 4, 30, 40, 90, 10),
-(1, 8, 4, 60, 40, 90, 32),
-(1, 12, 5, 40, 50, 90, 68),
-(1, 15, 5, 80, 50, 90, 90);
+(1, 31, 5, 40, 40, 95, 70),
+(1, 57, 6, 60, 40, 62, 4),
+(1, 12, 4, 50, 50, 4, 70),
+(1, 44, 5, 90, 50, 95, 40);
 
 -- Senha de todos os usuários de teste: Senha@123 (hash PBKDF2 gerado pelo PasswordHasher)
 INSERT INTO users (name, email, password_hash, role) VALUES
-('Operação Terminal Santos', 'operador@smartjourney.com', 'pfGLOfqmVvrDiJZq4DfYtg==:9RvSmIVY5hzCC1sfPCt1mZwCaOe/d/LPFe+xqSBzgqw=', 'OPERATOR'),
+('Operação Terminal Tietê', 'operador@smartjourney.com', 'pfGLOfqmVvrDiJZq4DfYtg==:9RvSmIVY5hzCC1sfPCt1mZwCaOe/d/LPFe+xqSBzgqw=', 'OPERATOR'),
 ('Ana Souza', 'ana@email.com', 'pfGLOfqmVvrDiJZq4DfYtg==:9RvSmIVY5hzCC1sfPCt1mZwCaOe/d/LPFe+xqSBzgqw=', 'PASSENGER'),
 ('Bruno Lima', 'bruno@email.com', 'pfGLOfqmVvrDiJZq4DfYtg==:9RvSmIVY5hzCC1sfPCt1mZwCaOe/d/LPFe+xqSBzgqw=', 'PASSENGER'),
 ('Carla Mendes', 'carla@email.com', 'pfGLOfqmVvrDiJZq4DfYtg==:9RvSmIVY5hzCC1sfPCt1mZwCaOe/d/LPFe+xqSBzgqw=', 'PASSENGER'),
@@ -49,11 +52,11 @@ INSERT INTO users (name, email, password_hash, role) VALUES
 ('Marina Teixeira', 'marina@email.com', 'pfGLOfqmVvrDiJZq4DfYtg==:9RvSmIVY5hzCC1sfPCt1mZwCaOe/d/LPFe+xqSBzgqw=', 'PASSENGER');
 
 INSERT INTO trips (terminal_id, company, origin, destination, departure_at, delay_minutes, platform_id) VALUES
-(1, 'Viação Litoral Paulista', 'Santos', 'São Paulo', DATEADD(MINUTE, 14, LOCALTIMESTAMP), 0, 3),
-(1, 'Expresso Serra Azul', 'Santos', 'Campinas', DATEADD(MINUTE, 38, LOCALTIMESTAMP), 0, 2),
-(1, 'Rota Sul Turismo', 'Santos', 'Registro', DATEADD(MINUTE, 6, LOCALTIMESTAMP), 0, 1),
-(1, 'Viação Litoral Paulista', 'Santos', 'Rio de Janeiro', DATEADD(MINUTE, 62, LOCALTIMESTAMP), 0, 4),
-(1, 'Viação Litoral Paulista', 'Santos', 'São Paulo', DATEADD(MINUTE, 74, LOCALTIMESTAMP), 0, 3);
+(1, 'Expresso Vale Paulista', 'São Paulo', 'Rio de Janeiro', DATEADD(MINUTE, 14, LOCALTIMESTAMP), 0, 3),
+(1, 'Expresso Serra Azul', 'São Paulo', 'Curitiba', DATEADD(MINUTE, 38, LOCALTIMESTAMP), 0, 2),
+(1, 'Rota Leste Turismo', 'São Paulo', 'São José dos Campos', DATEADD(MINUTE, 6, LOCALTIMESTAMP), 0, 1),
+(1, 'Viação Horizonte', 'São Paulo', 'Belo Horizonte', DATEADD(MINUTE, 62, LOCALTIMESTAMP), 0, 4),
+(1, 'Expresso Vale Paulista', 'São Paulo', 'Rio de Janeiro', DATEADD(MINUTE, 74, LOCALTIMESTAMP), 0, 3);
 
 INSERT INTO tickets (code, user_id, trip_id, seat, status, boarded_at) VALUES
 ('CB-26-0001', 2, 1, 12, 'ACTIVE', NULL),
@@ -70,13 +73,13 @@ INSERT INTO tickets (code, user_id, trip_id, seat, status, boarded_at) VALUES
 ('CB-26-0012', 13, 1, 2, 'BOARDED', DATEADD(MINUTE, -3, LOCALTIMESTAMP)),
 ('CB-26-0013', 14, 3, 1, 'BOARDED', DATEADD(MINUTE, -2, LOCALTIMESTAMP));
 
--- Ana (passagem 1) está a 700 m do terminal, faltando 14 min: é o caso do pitch.
+-- Ana (passagem 1) está a 600 m do terminal, faltando 14 min: é o caso do pitch.
 -- Felipe (passagem 6) não compartilhou localização. Lucas e Marina já embarcaram.
 INSERT INTO passenger_positions (ticket_id, in_terminal, sector_id, distance_to_terminal_m, source, updated_at) VALUES
-(1, FALSE, NULL, 700, 'APP', LOCALTIMESTAMP),
+(1, FALSE, NULL, 600, 'APP', LOCALTIMESTAMP),
 (2, TRUE, 3, NULL, 'APP', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
 (3, TRUE, 2, NULL, 'APP', DATEADD(MINUTE, -2, LOCALTIMESTAMP)),
-(4, TRUE, 5, NULL, 'APP', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
+(4, TRUE, 4, NULL, 'APP', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
 (5, FALSE, NULL, 1500, 'APP', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
 (7, TRUE, 3, NULL, 'APP', DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
 (8, FALSE, NULL, 400, 'APP', LOCALTIMESTAMP),
@@ -89,15 +92,15 @@ INSERT INTO sensors (code, sensor_type, sector_id, platform_id) VALUES
 ('CNT-B-01', 'PEOPLE_COUNTER', 2, NULL),
 ('CNT-P12-01', 'PEOPLE_COUNTER', NULL, 3),
 ('BRD-P12-01', 'BOARDING_GATE', NULL, 3),
-('CNT-P05-01', 'PEOPLE_COUNTER', NULL, 1),
-('CNT-P08-01', 'PEOPLE_COUNTER', NULL, 2),
-('CNT-P15-01', 'PEOPLE_COUNTER', NULL, 4),
-('BRD-P05-01', 'BOARDING_GATE', NULL, 1);
+('CNT-P31-01', 'PEOPLE_COUNTER', NULL, 1),
+('CNT-P57-01', 'PEOPLE_COUNTER', NULL, 2),
+('CNT-P44-01', 'PEOPLE_COUNTER', NULL, 4),
+('BRD-P31-01', 'BOARDING_GATE', NULL, 1);
 
 -- Plataforma 12 com 41 de 50 pessoas (82%): a concentração que o painel aponta
 INSERT INTO flow_readings (sensor_id, people_count, read_at) VALUES
-(2, 64, DATEADD(MINUTE, -6, LOCALTIMESTAMP)),
-(2, 70, DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
+(2, 165, DATEADD(MINUTE, -6, LOCALTIMESTAMP)),
+(2, 180, DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
 (3, 30, DATEADD(MINUTE, -6, LOCALTIMESTAMP)),
 (3, 36, DATEADD(MINUTE, -3, LOCALTIMESTAMP)),
 (3, 41, DATEADD(MINUTE, -1, LOCALTIMESTAMP)),
@@ -112,4 +115,4 @@ INSERT INTO gate_events (sensor_id, ticket_id, event_at) VALUES
 (8, 13, DATEADD(MINUTE, -2, LOCALTIMESTAMP));
 
 INSERT INTO notices (terminal_id, sector_id, trip_id, message, created_by, created_at) VALUES
-(1, NULL, NULL, 'Bem-vindo ao Terminal de Santos. Acompanhe seu embarque pelo app.', 1, DATEADD(MINUTE, -10, LOCALTIMESTAMP));
+(1, NULL, NULL, 'Bem-vindo ao Terminal Tietê. Acompanhe seu embarque pelo app.', 1, DATEADD(MINUTE, -10, LOCALTIMESTAMP));

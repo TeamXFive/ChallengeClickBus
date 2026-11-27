@@ -20,7 +20,8 @@ data class Trip(
 )
 
 data class Risk(val score: Int?, val level: String, val factors: List<String>, val recommendation: String)
-data class RouteStep(val label: String, val distanceM: Int)
+// turn: START, STRAIGHT, LEFT ou RIGHT
+data class RouteStep(val turn: String, val label: String, val distanceM: Int)
 data class Route(
     val steps: List<RouteStep>,
     val sectorIds: List<Int>,

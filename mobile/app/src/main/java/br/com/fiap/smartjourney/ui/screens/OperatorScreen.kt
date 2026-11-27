@@ -48,7 +48,6 @@ import br.com.fiap.smartjourney.ui.components.MessageView
 import br.com.fiap.smartjourney.ui.components.Meter
 import br.com.fiap.smartjourney.ui.components.Panel
 import br.com.fiap.smartjourney.ui.components.Pill
-import br.com.fiap.smartjourney.ui.components.TerminalMapView
 import br.com.fiap.smartjourney.ui.theme.Accent
 import br.com.fiap.smartjourney.ui.theme.Muted
 import br.com.fiap.smartjourney.ui.theme.RiskRed
@@ -132,13 +131,10 @@ fun OperatorScreen(onLogout: () -> Unit) {
                     item { RecommendationCard(rec, rec.title in sent) { act(rec) } }
                 }
             }
-            map?.let { m ->
-                item {
+            item {
                     Panel {
-                        Eyebrow("Lotação do terminal")
-                        Spacer(Modifier.height(10.dp))
-                        TerminalMapView(m, showOccupancy = true)
-                        Spacer(Modifier.height(8.dp))
+                        Eyebrow("Lotação das plataformas")
+                        Spacer(Modifier.height(4.dp))
                         d.platforms.forEach { p ->
                             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text("Plataforma ${p.number}", Modifier.width(110.dp), fontSize = 14.sp)
@@ -148,7 +144,6 @@ fun OperatorScreen(onLogout: () -> Unit) {
                             }
                         }
                     }
-                }
             }
             if (d.atRisk.isNotEmpty()) {
                 item {

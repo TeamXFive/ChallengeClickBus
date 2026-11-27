@@ -52,7 +52,6 @@ import br.com.fiap.smartjourney.ui.components.Meter
 import br.com.fiap.smartjourney.ui.components.Panel
 import br.com.fiap.smartjourney.ui.components.Pill
 import br.com.fiap.smartjourney.ui.components.QrCode
-import br.com.fiap.smartjourney.ui.components.TerminalMapView
 import br.com.fiap.smartjourney.ui.theme.Accent
 import br.com.fiap.smartjourney.ui.theme.Muted
 import br.com.fiap.smartjourney.ui.theme.RiskYellow
@@ -116,23 +115,20 @@ fun JourneyScreen(onLogout: () -> Unit) {
             item { TripCard(j) }
             item { RiskCard(j) }
             j.route?.let { route ->
-                map?.let { m ->
-                    item {
-                        Panel {
-                            Eyebrow("Melhor rota")
-                            Spacer(Modifier.height(6.dp))
-                            Text("Chegue à plataforma em ${minutesText(route.walkMinutes)}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                            Text("${route.distanceM} m a pé, desviando dos setores cheios", color = Muted, fontSize = 13.sp)
-                            Spacer(Modifier.height(12.dp))
-                            TerminalMapView(m, route, j.position?.sectorId, j.position?.inTerminal == false)
-                            Spacer(Modifier.height(12.dp))
-                            route.steps.forEachIndexed { i, step ->
-                                Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    StepNumber(i + 1)
-                                    Spacer(Modifier.width(10.dp))
-                                    Text(step.label, Modifier.weight(1f))
-                                    Text("${step.distanceM} m", color = Muted, fontSize = 13.sp)
-                                }
+                item {
+                    Panel {
+                        Eyebrow("Melhor rota")
+                        Spacer(Modifier.height(6.dp))
+                        Text("Chegue à plataforma em ${minutesText(route.walkMinutes)}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text("${route.distanceM} m a pé, desviando dos setores cheios", color = Muted, fontSize = 13.sp)
+                        Spacer(Modifier.height(8.dp))
+                        route.steps.forEachIndexed { i, step ->
+                            Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                TurnIcon(step.turn, highlight = i == 0)
+                                Spacer(Modifier.width(12.dp))
+                                Text(step.label, Modifier.weight(1f), fontSize = if (i == 0) 17.sp else 15.sp,
+                                    fontWeight = if (i == 0) FontWeight.Bold else FontWeight.Normal)
+                                Text("${step.distanceM} m", color = Muted, fontSize = 13.sp)
                             }
                         }
                     }
@@ -278,10 +274,20 @@ private fun PositionSimulator(j: Journey, map: TerminalMap, onMove: (PositionReq
     }
 }
 
+// Seta de cada instrução: siga em frente, vire à esquerda ou à direita
 @Composable
-private fun StepNumber(n: Int) {
-    Box(Modifier.size(24.dp).background(Accent.copy(alpha = 0.18f), CircleShape), contentAlignment = Alignment.Center) {
-        Text("$n", color = Accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+private fun TurnIcon(turn: String, highlight: Boolean) {
+    val arrow = when (turn) {
+        "LEFT" -> "↰"
+        "RIGHT" -> "↱"
+        "STRAIGHT" -> "↑"
+        else -> "•"
+    }
+    Box(
+        Modifier.size(36.dp).background(Accent.copy(alpha = if (highlight) 0.35f else 0.15f), CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(arrow, color = Accent, fontSize = 20.sp, fontWeight = FontWeight.Bold)
     }
 }
 
