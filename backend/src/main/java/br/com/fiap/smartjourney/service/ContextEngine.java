@@ -61,7 +61,7 @@ public final class ContextEngine {
         }
         if (position == null) {
             return new Assessment(tripView, new RiskView(null, "UNKNOWN",
-                    List.of("Faltam " + minutes(left) + " para a partida"),
+                    List.of("Faltam " + minutes(Math.ceil(left)) + " para a partida"),
                     "Compartilhe sua localização para calcular seu risco e a melhor rota."), null, left);
         }
 
@@ -93,7 +93,7 @@ public final class ContextEngine {
 
         // O "porquê" do número, para o passageiro e para a operação
         List<String> factors = new ArrayList<>();
-        factors.add("Faltam " + minutes(left) + " para a partida");
+        factors.add("Faltam " + minutes(Math.ceil(left)) + " para a partida");
         if (position.inTerminal()) {
             factors.add("Você está em " + terminal.sector(startSectorId).label() + ", a " + route.distanceM()
                     + " m da plataforma (" + minutes(walk) + " a pé)");

@@ -100,6 +100,7 @@ public class DashboardService {
                     .filter(t -> t.position() != null && t.position().inTerminal()
                             && t.position().sectorId() != p.sectorId())
                     .map(t -> t.position().sectorId())
+                    .sorted(Comparator.comparing(id -> terminal.sector(id).code()))
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             String title = "Plataforma " + p.number() + " · alta concentração (" + Math.round(occupancy * 100) + "%)";
             if (sectors.isEmpty() || next.isEmpty()) {
