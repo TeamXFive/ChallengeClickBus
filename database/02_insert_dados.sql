@@ -3,19 +3,19 @@
 -- (DATEADD a partir de LOCALTIMESTAMP), então a demonstração sempre começa "ao vivo".
 -- Empresas e passageiros são fictícios.
 
-INSERT INTO terminals (name, city, state, latitude, longitude) VALUES
-('Terminal Rodoviário Tietê', 'São Paulo', 'SP', -23.516200, -46.625400);
+INSERT INTO terminals (name, city, state, latitude, longitude, radius_m) VALUES
+('Terminal Rodoviário Tietê', 'São Paulo', 'SP', -23.516200, -46.625400, 180);
 
 -- Planta baseada na sinalização pública do terminal: quem chega pelo Metrô Portuguesa-Tietê
 -- entra pelo sul (embaixo na planta) e anda para o norte até o saguão central. Dali saem a ala oeste
 -- (plataformas 01 a 25), a ala leste (26 a 50) e, ao norte, as bilheterias e o embarque das plataformas 51 a 72.
-INSERT INTO sectors (terminal_id, code, name, capacity, is_entrance, map_x, map_y) VALUES
-(1, 'A', 'Acesso do Metrô Portuguesa-Tietê', 200, TRUE, 50, 92),
-(1, 'B', 'Saguão central', 300, FALSE, 50, 65),
-(1, 'C', 'Bilheterias', 200, FALSE, 50, 32),
-(1, 'D', 'Ala oeste, plataformas 01 a 25', 150, FALSE, 12, 55),
-(1, 'E', 'Ala leste, plataformas 26 a 50', 150, FALSE, 88, 55),
-(1, 'F', 'Embarque das plataformas 51 a 72', 120, FALSE, 50, 8);
+INSERT INTO sectors (terminal_id, code, name, capacity, is_entrance, map_x, map_y, latitude, longitude) VALUES
+(1, 'A', 'Acesso do Metrô Portuguesa-Tietê', 200, TRUE, 50, 92, -23.516959, -46.625400),
+(1, 'B', 'Saguão central', 300, FALSE, 50, 65, -23.516471, -46.625400),
+(1, 'C', 'Bilheterias', 200, FALSE, 50, 32, -23.515875, -46.625400),
+(1, 'D', 'Ala oeste, plataformas 01 a 25', 150, FALSE, 12, 55, -23.516290, -46.626518),
+(1, 'E', 'Ala leste, plataformas 26 a 50', 150, FALSE, 88, 55, -23.516290, -46.624282),
+(1, 'F', 'Embarque das plataformas 51 a 72', 120, FALSE, 50, 8, -23.515441, -46.625400);
 
 -- Caminhos nos dois sentidos
 INSERT INTO sector_links (from_sector_id, to_sector_id, distance_m) VALUES

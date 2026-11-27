@@ -22,16 +22,16 @@ class RoutePlannerTest {
 
     private TerminalSnapshot terminal(Map<String, Integer> counts) {
         List<Sector> sectors = List.of(
-                new Sector(1, "A", "Entrada", 100, true, 0, 0),
-                new Sector(2, "B", "Curto", 100, false, 0, 0),
-                new Sector(3, "C", "Longo", 100, false, 0, 0),
-                new Sector(4, "D", "Plataformas", 100, false, 0, 0));
+                new Sector(1, "A", "Entrada", 100, true, 0, 0, 0, 0),
+                new Sector(2, "B", "Curto", 100, false, 0, 0, 0, 0),
+                new Sector(3, "C", "Longo", 100, false, 0, 0, 0, 0),
+                new Sector(4, "D", "Plataformas", 100, false, 0, 0, 0, 0));
         List<SectorLink> links = new ArrayList<>();
         both(links, 1, 2, 50);
         both(links, 2, 4, 50);
         both(links, 1, 3, 60);
         both(links, 3, 4, 60);
-        return TerminalSnapshot.of(new Terminal(1, "Teste", "São Paulo", "SP", 0, 0), sectors,
+        return TerminalSnapshot.of(new Terminal(1, "Teste", "São Paulo", "SP", 0, 0, 100), sectors,
                 List.of(PLATFORM), links, counts);
     }
 

@@ -33,6 +33,7 @@ folga = minutos até a partida − (caminhada + fila na plataforma + 2 min para 
 risco = 100 / (1 + e^(folga / 2,5))
 ```
 
+- **Localização:** o app envia o GPS do celular. Dentro da área do terminal, a API usa o setor mais próximo; fora dela, a distância até a entrada. A catraca também marca a chegada.
 - **Caminhada:** menor caminho pelos setores do terminal até a plataforma (algoritmo de Dijkstra), a 75 m/min. Quem ainda está fora do terminal soma a distância até a entrada. Setores cheios pesam mais, então a rota desvia deles.
 - **Rota em passos:** a posição de cada setor na planta define as curvas, e o app mostra instruções simples, sem mapa: "siga em frente até o saguão central", "vire à esquerda para a ala oeste", "a plataforma 12 fica à sua esquerda".
 - **Fila:** acima de 60% de lotação da plataforma, cada 10 pontos percentuais somam 1,5 min.
@@ -58,7 +59,7 @@ O MVP usa a planta do **Terminal Rodoviário Tietê**, em São Paulo, montada a 
 
 ## Fora do escopo do MVP
 
-Localização indoor real (beacons BLE ou Wi-Fi): no MVP, o setor vem da catraca ou é escolhido no app. A área da ClickBus (visão da empresa sobre a jornada física dos passageiros) também fica para depois do piloto, assim como visão computacional, gêmeo digital, notificação push com o app fechado e integração com a base real da ClickBus. Parte desses itens forma o plano Enterprise do modelo de negócio.
+Localização indoor com beacons BLE ou Wi-Fi: no MVP, o setor vem da catraca ou do GPS do celular, ligado ao setor mais próximo. A área da ClickBus (visão da empresa sobre a jornada física dos passageiros) também fica para depois do piloto, assim como visão computacional, gêmeo digital, notificação push com o app fechado e integração com a base real da ClickBus. Parte desses itens forma o plano Enterprise do modelo de negócio.
 
 ## Modelo de negócio
 

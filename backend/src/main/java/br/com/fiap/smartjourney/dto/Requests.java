@@ -9,11 +9,10 @@ public class Requests {
         public String password;
     }
 
-    // Fora do terminal: inTerminal = false + distanceToTerminalM. Dentro: inTerminal = true + sectorId.
+    // Localização do GPS do celular
     public static class PositionUpdate {
-        public Boolean inTerminal;
-        public Integer sectorId;
-        public Integer distanceToTerminalM;
+        public Double latitude;
+        public Double longitude;
     }
 
     public static class TripUpdate {

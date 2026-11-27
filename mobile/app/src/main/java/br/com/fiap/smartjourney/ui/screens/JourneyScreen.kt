@@ -1,14 +1,20 @@
 package br.com.fiap.smartjourney.ui.screens
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.os.VibrationEffect
 import android.os.Vibrator
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,10 +26,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,11 +43,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import br.com.fiap.smartjourney.data.Journey
 import br.com.fiap.smartjourney.data.PositionRequest
 import br.com.fiap.smartjourney.data.RetrofitClient
 import br.com.fiap.smartjourney.data.Session
-import br.com.fiap.smartjourney.data.TerminalMap
 import br.com.fiap.smartjourney.data.errorMessage
 import br.com.fiap.smartjourney.data.minutesText
 import br.com.fiap.smartjourney.data.riskLabel
@@ -65,7 +71,6 @@ private const val REFRESH_MS = 10_000L
 @Composable
 fun JourneyScreen(onLogout: () -> Unit) {
     var journey by remember { mutableStateOf<Journey?>(null) }
-    var map by remember { mutableStateOf<TerminalMap?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var reload by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
@@ -82,7 +87,6 @@ fun JourneyScreen(onLogout: () -> Unit) {
     LaunchedEffect(reload) {
         while (true) {
             try {
-                map = RetrofitClient.api.getTerminal()
                 show(RetrofitClient.api.getJourney())
             } catch (e: Exception) {
                 error = errorMessage(e)
@@ -91,15 +95,15 @@ fun JourneyScreen(onLogout: () -> Unit) {
         }
     }
 
-    fun move(request: PositionRequest) {
+    // Envia o GPS do celular para a API; ela decide se a pessoa está fora do terminal ou em qual setor.
+    // Falha de envio não interrompe a tela: a próxima atualização tenta de novo.
+    fun send(location: Location) {
         scope.launch {
-            try {
-                show(RetrofitClient.api.updatePosition(request))
-            } catch (e: Exception) {
-                error = errorMessage(e)
-            }
+            runCatching { RetrofitClient.api.updatePosition(PositionRequest(location.latitude, location.longitude)) }
+                .onSuccess { show(it) }
         }
     }
+    TrackLocation(onLocation = { send(it) })
 
     val j = journey
     when {
@@ -149,9 +153,6 @@ fun JourneyScreen(onLogout: () -> Unit) {
                 }
             }
             item { BoardingPass(j) }
-            if (j.status != "BOARDED" && map != null) {
-                item { PositionSimulator(j, map!!) { move(it) } }
-            }
         }
     }
 }
@@ -245,32 +246,28 @@ private fun BoardingPass(j: Journey) {
     }
 }
 
-// Na rodoviária real, a posição vem do GPS (fora) e de beacons em cada setor (dentro).
-// No MVP, a pessoa escolhe onde está para ver o risco e a rota mudarem.
-@OptIn(ExperimentalLayoutApi::class)
+// Pede a permissão de localização e acompanha o GPS enquanto a tela estiver aberta
+@SuppressLint("MissingPermission")
 @Composable
-private fun PositionSimulator(j: Journey, map: TerminalMap, onMove: (PositionRequest) -> Unit) {
-    val p = j.position
-    Panel {
-        Eyebrow("Simular localização")
-        Text("No terminal real, a posição vem do GPS e dos beacons de cada setor.", color = Muted, fontSize = 12.sp)
-        Spacer(Modifier.height(8.dp))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(1500, 700, 200).forEach { m ->
-                FilterChip(
-                    selected = p != null && !p.inTerminal && p.distanceToTerminalM == m,
-                    onClick = { onMove(PositionRequest(inTerminal = false, distanceToTerminalM = m)) },
-                    label = { Text(if (m >= 1000) "%.1f km".format(m / 1000.0).replace('.', ',') else "$m m") }
-                )
-            }
-            map.sectors.forEach { s ->
-                FilterChip(
-                    selected = p?.inTerminal == true && p.sectorId == s.id,
-                    onClick = { onMove(PositionRequest(inTerminal = true, sectorId = s.id)) },
-                    label = { Text("${s.code} · ${s.name}") }
-                )
-            }
-        }
+private fun TrackLocation(onLocation: (Location) -> Unit) {
+    val context = LocalContext.current
+    var granted by remember {
+        mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED)
+    }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+        granted = result.values.any { it }
+    }
+    LaunchedEffect(Unit) {
+        if (!granted) launcher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+    }
+    if (!granted) return
+    DisposableEffect(Unit) {
+        val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val listener = LocationListener { onLocation(it) }
+        val provider = if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) LocationManager.GPS_PROVIDER else LocationManager.NETWORK_PROVIDER
+        manager.getLastKnownLocation(provider)?.let(onLocation)
+        manager.requestLocationUpdates(provider, 5_000L, 5f, listener)
+        onDispose { manager.removeUpdates(listener) }
     }
 }
 

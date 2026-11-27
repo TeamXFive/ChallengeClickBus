@@ -24,7 +24,8 @@ public class TerminalRepository {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? new Terminal(rs.getInt("id"), rs.getString("name"), rs.getString("city"),
-                        rs.getString("state"), rs.getDouble("latitude"), rs.getDouble("longitude")) : null;
+                        rs.getString("state"), rs.getDouble("latitude"), rs.getDouble("longitude"),
+                        rs.getInt("radius_m")) : null;
             }
         }
     }
@@ -37,7 +38,8 @@ public class TerminalRepository {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     list.add(new Sector(rs.getInt("id"), rs.getString("code"), rs.getString("name"),
-                            rs.getInt("capacity"), rs.getBoolean("is_entrance"), rs.getInt("map_x"), rs.getInt("map_y")));
+                            rs.getInt("capacity"), rs.getBoolean("is_entrance"), rs.getInt("map_x"), rs.getInt("map_y"),
+                            rs.getDouble("latitude"), rs.getDouble("longitude")));
                 }
             }
         }

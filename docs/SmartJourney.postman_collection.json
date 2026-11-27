@@ -201,7 +201,7 @@
           ]
         },
         {
-          "name": "Passageira chega ao saguão central",
+          "name": "GPS da passageira no saguão central",
           "request": {
             "method": "PUT",
             "header": [
@@ -226,7 +226,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"inTerminal\": true,\n  \"sectorId\": 2\n}"
+              "raw": "{\n  \"latitude\": -23.51648,\n  \"longitude\": -46.62541\n}"
             }
           },
           "event": [
@@ -236,14 +236,14 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"risco recalculado\", () => pm.expect(pm.response.json().position.sectorId).to.eql(2));"
+                  "pm.test(\"setor B pelo GPS\", () => pm.expect(pm.response.json().position.sectorId).to.eql(2));"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Setor inexistente",
+          "name": "Coordenada inválida",
           "request": {
             "method": "PUT",
             "header": [
@@ -268,7 +268,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"inTerminal\": true,\n  \"sectorId\": 99\n}"
+              "raw": "{\n  \"latitude\": 200,\n  \"longitude\": -46.6\n}"
             }
           },
           "event": [

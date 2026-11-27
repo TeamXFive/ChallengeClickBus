@@ -51,7 +51,7 @@ data class Journey(
     val notices: List<Notice>
 )
 
-data class PositionRequest(val inTerminal: Boolean, val sectorId: Int? = null, val distanceToTerminalM: Int? = null)
+data class PositionRequest(val latitude: Double, val longitude: Double)
 
 data class Sector(
     val id: Int, val code: String, val name: String, val entrance: Boolean,

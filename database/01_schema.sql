@@ -21,7 +21,10 @@ CREATE TABLE terminals (
     city       VARCHAR(80)  NOT NULL,
     state      CHAR(2)      NOT NULL,
     latitude   DECIMAL(9,6) NOT NULL,
-    longitude  DECIMAL(9,6) NOT NULL
+    longitude  DECIMAL(9,6) NOT NULL,
+    -- Raio da área do terminal a partir do centro: dentro dele, o GPS indica o setor
+    radius_m   INTEGER      NOT NULL,
+    CONSTRAINT ck_terminals_radius CHECK (radius_m > 0)
 );
 
 -- Setores do terminal (entrada, praça de alimentação, corredores...).
@@ -36,6 +39,9 @@ CREATE TABLE sectors (
     is_entrance  BOOLEAN      DEFAULT FALSE NOT NULL,
     map_x        INTEGER      NOT NULL,
     map_y        INTEGER      NOT NULL,
+    -- Centro do setor no mundo real: o GPS do passageiro é ligado ao setor mais próximo
+    latitude     DECIMAL(9,6) NOT NULL,
+    longitude    DECIMAL(9,6) NOT NULL,
     CONSTRAINT uq_sectors_code UNIQUE (terminal_id, code),
     CONSTRAINT ck_sectors_capacity CHECK (capacity > 0),
     CONSTRAINT fk_sectors_terminal FOREIGN KEY (terminal_id) REFERENCES terminals (id)
@@ -111,8 +117,8 @@ CREATE TABLE tickets (
     CONSTRAINT fk_tickets_trip FOREIGN KEY (trip_id) REFERENCES trips (id)
 );
 
--- Onde o passageiro está agora: fora do terminal (a quantos metros) ou em qual setor.
--- source: APP (localização do celular) ou GATE (passou pela catraca do terminal).
+-- Onde o passageiro está agora: fora do terminal (a quantos metros da entrada) ou em qual setor.
+-- source: APP (GPS do celular) ou GATE (passou pela catraca do terminal).
 CREATE TABLE passenger_positions (
     ticket_id               INTEGER PRIMARY KEY,
     in_terminal             BOOLEAN      NOT NULL,

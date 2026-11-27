@@ -41,29 +41,19 @@ public class JourneyService {
                 noticeRepository.findForPassenger(TerminalService.TERMINAL_ID, sectorId, trip.id()));
     }
 
-    // Localização enviada pelo app: um setor dentro do terminal ou a distância até ele
+    // Localização do GPS enviada pelo app: a API decide se o passageiro está fora do terminal ou em qual setor
     public Journey updatePosition(User user, Requests.PositionUpdate req) throws SQLException {
         Validation.requireNotNull(req, "body");
-        boolean inTerminal = Validation.requireNotNull(req.inTerminal, "inTerminal");
+        double latitude = Validation.requireNotNull(req.latitude, "latitude");
+        double longitude = Validation.requireNotNull(req.longitude, "longitude");
+        if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+            throw ApiException.badRequest("Coordenadas inválidas");
+        }
         Ticket ticket = nextTicket(user);
         if (ticket.isBoarded()) {
             throw new ApiException(409, "Você já embarcou");
         }
-        Position position;
-        if (inTerminal) {
-            int sectorId = Validation.requireNotNull(req.sectorId, "sectorId");
-            if (terminalService.snapshot().sector(sectorId) == null) {
-                throw ApiException.badRequest("Setor não encontrado");
-            }
-            position = new Position(ticket.id(), true, sectorId, null, "APP");
-        } else {
-            int distance = Validation.requireNotNull(req.distanceToTerminalM, "distanceToTerminalM");
-            if (distance < 0 || distance > 50000) {
-                throw ApiException.badRequest("A distância até o terminal deve estar entre 0 e 50.000 m");
-            }
-            position = new Position(ticket.id(), false, null, distance, "APP");
-        }
-        positionRepository.save(position);
+        positionRepository.save(Locator.locate(terminalService.snapshot(), ticket.id(), latitude, longitude));
         return journey(user);
     }
 

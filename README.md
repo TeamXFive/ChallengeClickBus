@@ -52,7 +52,7 @@ cd backend
 ./mvnw exec:java          # Windows: mvnw.cmd exec:java
 ```
 
-A API fica em **http://localhost:8080**. Testes automatizados: `./mvnw test` (20 testes JUnit).
+A API fica em **http://localhost:8080**. Testes automatizados: `./mvnw test` (22 testes JUnit).
 
 ### 2. App Android
 
@@ -60,7 +60,9 @@ Com a API rodando:
 
 1. Abra a pasta `mobile/` no Android Studio e espere o Gradle sincronizar.
 2. Rode no emulador (▶).
-3. Na tela de login, toque em **Passageira** ou **Operação do terminal** para preencher um usuário de teste e toque em Entrar.
+3. Entre com um dos usuários de teste abaixo e permita o acesso à localização.
+
+O risco e a rota usam o GPS do celular: a API liga a coordenada ao setor do Terminal Tietê mais próximo ou calcula a distância até a entrada. No emulador, a localização se define em ⋯ → Location. Pontos usados na demonstração: a 600 m do acesso do metrô `-23.522355, -46.625400` e no saguão central `-23.516480, -46.625410`.
 
 O app acessa a API em `http://10.0.2.2:8080/` (o "localhost" do computador visto pelo emulador). Em um celular de verdade, troque o endereço em `mobile/app/src/main/java/br/com/fiap/smartjourney/data/RetrofitClient.kt` pelo IP do computador.
 
@@ -76,8 +78,8 @@ pnpm dlx newman run docs/SmartJourney.postman_collection.json
 
 ## Roteiro de demonstração
 
-1. Entre como **Ana**. Ela está a 600 m do terminal, faltando 14 minutos para o ônibus para o Rio de Janeiro, e a plataforma 12 está com 82% de lotação: **Boarding Risk perto de 80%**, com o porquê de cada número e a rota em passos.
-2. Simule a catraca do metrô (Postman, "Catraca do metrô lê o QR Code", com a passagem `CB-26-0001`) ou toque em "A · Acesso do Metrô" em "Simular localização". O risco cai, porque agora ela está dentro do terminal.
+1. Coloque o GPS do emulador a 600 m do acesso do metrô e entre como **Ana**. Ela está a 600 m do terminal, faltando 14 minutos para o ônibus para o Rio de Janeiro, e a plataforma 12 está com 82% de lotação: **Boarding Risk perto de 80%**, com o porquê de cada número e a rota em passos.
+2. Acione a catraca do metrô (Postman, "Catraca do metrô lê o QR Code", com a passagem `CB-26-0001`) ou leve o GPS do emulador até o saguão central. O risco cai, porque agora ela está dentro do terminal.
 3. Entre como **Operação do terminal**: pessoas no terminal, passageiros em risco, lotação das plataformas e recomendações. Toque em "Alertar setores B e C" e veja o aviso chegar no app dos passageiros desses setores.
 4. Em "Próximas partidas", toque em **Alterar**, troque a plataforma ou registre um atraso. Os passageiros da viagem recebem o aviso.
 5. Simule o leitor da plataforma 12 (Postman, "Leitor da plataforma 12 confirma o embarque"). A passagem passa para **embarcado** e o ciclo se fecha.
@@ -101,7 +103,7 @@ As empresas de ônibus e os passageiros são fictícios. As passagens vão de `C
 | Recurso | Endpoints | Quem usa |
 |---|---|---|
 | Login | `POST /auth/login` · `GET /auth/me` | Todos |
-| Jornada | `GET /me/journey` · `PUT /me/position` | Passageiro |
+| Jornada | `GET /me/journey` · `PUT /me/position` (GPS) | Passageiro |
 | Terminal | `GET /terminal` · `GET /trips` | Todos os logados |
 | Operação | `GET /operator/dashboard` · `PUT /trips/{id}` · `GET/POST /notices` · `DELETE /notices/{id}` | Operador |
 | Equipamentos | `POST /devices/gate-events` · `POST /devices/flow-readings` | Catracas, leitores e contadores (chave `X-Device-Key`) |

@@ -1,74 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="Smart Journey API" tests="22" time="0.335">
-  <testsuite name="1. Login / Login da passageira (Ana)" id="30f68017-b56d-40eb-92af-e0b56dc660d8" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.163">
-    <testcase name="status 200" time="0.163" classname="1LoginLoginDaPassageiraAna"/>
+<testsuites name="Smart Journey API" tests="22" time="0.341">
+  <testsuite name="1. Login / Login da passageira (Ana)" id="8809c634-165e-4e4c-901f-140b7d0ee9b8" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.167">
+    <testcase name="status 200" time="0.167" classname="1LoginLoginDaPassageiraAna"/>
   </testsuite>
-  <testsuite name="1. Login / Login da operação do terminal" id="e285f316-5fe1-4026-8c4b-a598a113d4ba" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.034">
+  <testsuite name="1. Login / Login da operação do terminal" id="c56f0b14-fde0-484d-8054-ee910825c4b3" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.034">
     <testcase name="status 200" time="0.034" classname="1LoginLoginDaOperacaoDoTerminal"/>
   </testsuite>
-  <testsuite name="1. Login / Senha errada" id="614031b4-d901-464b-9ea7-ab320a2ac217" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.019">
+  <testsuite name="1. Login / Senha errada" id="9acb9907-2f90-408b-818a-1deec55062c1" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.019">
     <testcase name="status 401" time="0.019" classname="1LoginSenhaErrada"/>
   </testsuite>
-  <testsuite name="2. Passageiro / Jornada: viagem, Boarding Risk e rota" id="5a74ff4a-3948-40e5-8460-346e18b6949c" timestamp="2026-11-27T23:23:59.221Z" tests="2" failures="0" errors="0" time="0.030">
-    <testcase name="status 200" time="0.030" classname="2PassageiroJornadaViagemBoardingRiskERota"/>
-    <testcase name="tem risco e rota" time="0.030" classname="2PassageiroJornadaViagemBoardingRiskERota"/>
+  <testsuite name="2. Passageiro / Jornada: viagem, Boarding Risk e rota" id="6fabf2eb-ccce-4a9d-a072-46fba7a52c61" timestamp="2026-11-27T23:43:34.432Z" tests="2" failures="0" errors="0" time="0.031">
+    <testcase name="status 200" time="0.031" classname="2PassageiroJornadaViagemBoardingRiskERota"/>
+    <testcase name="tem risco e rota" time="0.031" classname="2PassageiroJornadaViagemBoardingRiskERota"/>
   </testsuite>
-  <testsuite name="2. Passageiro / Planta do terminal (setores e plataformas)" id="56ba6655-d8f2-4c33-81c4-9035da404cae" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.009">
+  <testsuite name="2. Passageiro / Planta do terminal (setores e plataformas)" id="5c78911d-2120-47fd-8f2d-63ac15bb8cbb" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.009">
     <testcase name="status 200" time="0.009" classname="2PassageiroPlantaDoTerminalSetoresEPlataformas"/>
   </testsuite>
-  <testsuite name="2. Passageiro / Passageira chega ao saguão central" id="6d9d6ec7-8d2e-4c9b-98eb-78e6077ddc98" timestamp="2026-11-27T23:23:59.221Z" tests="2" failures="0" errors="0" time="0.011">
-    <testcase name="status 200" time="0.011" classname="2PassageiroPassageiraChegaAoSaguaoCentral"/>
-    <testcase name="risco recalculado" time="0.011" classname="2PassageiroPassageiraChegaAoSaguaoCentral"/>
+  <testsuite name="2. Passageiro / GPS da passageira no saguão central" id="972d83db-6826-47c5-82a6-473dbc430e45" timestamp="2026-11-27T23:43:34.432Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="status 200" time="0.013" classname="2PassageiroGpsDaPassageiraNoSaguaoCentral"/>
+    <testcase name="setor B pelo GPS" time="0.013" classname="2PassageiroGpsDaPassageiraNoSaguaoCentral"/>
   </testsuite>
-  <testsuite name="2. Passageiro / Setor inexistente" id="f15f8d2c-37ea-4d28-aa39-c79fa0bb5afd" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.005">
-    <testcase name="status 400" time="0.005" classname="2PassageiroSetorInexistente"/>
+  <testsuite name="2. Passageiro / Coordenada inválida" id="83ff2ae3-31e6-4d12-b142-f8d15a59f9b8" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="status 400" time="0.002" classname="2PassageiroCoordenadaInvalida"/>
   </testsuite>
-  <testsuite name="2. Passageiro / Passageiro não acessa o painel da operação" id="f4f78252-0743-4175-8918-edf2ec36c3b5" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.003">
-    <testcase name="status 403" time="0.003" classname="2PassageiroPassageiroNaoAcessaOPainelDaOperacao"/>
+  <testsuite name="2. Passageiro / Passageiro não acessa o painel da operação" id="e0c35912-778b-4e3b-ac61-08365d3086fe" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="status 403" time="0.002" classname="2PassageiroPassageiroNaoAcessaOPainelDaOperacao"/>
   </testsuite>
-  <testsuite name="3. Equipamentos do terminal / Catraca do metrô lê o QR Code (Chegou)" id="72618fcc-5383-43f5-bc5d-b166b730dd84" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.006">
+  <testsuite name="3. Equipamentos do terminal / Catraca do metrô lê o QR Code (Chegou)" id="1c99ca41-573d-40b1-98dd-ea8d3745d135" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.006">
     <testcase name="status 200" time="0.006" classname="3EquipamentosDoTerminalCatracaDoMetroLeOQrCodeChegou"/>
   </testsuite>
-  <testsuite name="3. Equipamentos do terminal / Contador da plataforma 12: 45 pessoas" id="26518418-ba24-4c85-b822-078e74e06b3d" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.005">
-    <testcase name="status 201" time="0.005" classname="3EquipamentosDoTerminalContadorDaPlataforma1245Pessoas"/>
+  <testsuite name="3. Equipamentos do terminal / Contador da plataforma 12: 45 pessoas" id="04e28728-bdd7-4d25-bc41-cc3d284244a8" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="status 201" time="0.006" classname="3EquipamentosDoTerminalContadorDaPlataforma1245Pessoas"/>
   </testsuite>
-  <testsuite name="3. Equipamentos do terminal / Leitor da plataforma errada recusa" id="a31bdd2a-4967-44d1-a004-e1fc5f3b5c24" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.003">
+  <testsuite name="3. Equipamentos do terminal / Leitor da plataforma errada recusa" id="07210f98-b585-40be-aaa7-b557e8aca8ae" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.003">
     <testcase name="status 409" time="0.003" classname="3EquipamentosDoTerminalLeitorDaPlataformaErradaRecusa"/>
   </testsuite>
-  <testsuite name="3. Equipamentos do terminal / Leitor da plataforma 12 confirma o embarque" id="ad946d79-75c2-470b-a12d-a40fbadfb56a" timestamp="2026-11-27T23:23:59.221Z" tests="2" failures="0" errors="0" time="0.003">
+  <testsuite name="3. Equipamentos do terminal / Leitor da plataforma 12 confirma o embarque" id="c46c3d03-859e-4a28-9fe2-f2459823b8bf" timestamp="2026-11-27T23:43:34.432Z" tests="2" failures="0" errors="0" time="0.003">
     <testcase name="status 200" time="0.003" classname="3EquipamentosDoTerminalLeitorDaPlataforma12ConfirmaOEmbarque"/>
     <testcase name="embarcou" time="0.003" classname="3EquipamentosDoTerminalLeitorDaPlataforma12ConfirmaOEmbarque"/>
   </testsuite>
-  <testsuite name="3. Equipamentos do terminal / Passagem já usada" id="cca0348b-69ff-4579-b091-73c7c5f9455a" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.003">
+  <testsuite name="3. Equipamentos do terminal / Passagem já usada" id="dfe58729-cb84-4fd1-9a63-48dd38d6984f" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.003">
     <testcase name="status 409" time="0.003" classname="3EquipamentosDoTerminalPassagemJaUsada"/>
   </testsuite>
-  <testsuite name="3. Equipamentos do terminal / Passagem inexistente" id="2ff68d04-0d3d-4ec0-9415-ca2ea4c5c079" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.003">
+  <testsuite name="3. Equipamentos do terminal / Passagem inexistente" id="13dfef32-9058-4084-bcfe-1d92a94e7070" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.003">
     <testcase name="status 404" time="0.003" classname="3EquipamentosDoTerminalPassagemInexistente"/>
   </testsuite>
-  <testsuite name="3. Equipamentos do terminal / Sem a chave do equipamento" id="26ce819f-8bbb-4b5b-8ab3-084b669dfe82" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.001">
-    <testcase name="status 401" time="0.001" classname="3EquipamentosDoTerminalSemAChaveDoEquipamento"/>
+  <testsuite name="3. Equipamentos do terminal / Sem a chave do equipamento" id="11c881f0-8fea-4c04-881d-cd3b2ea43bcf" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="status 401" time="0.002" classname="3EquipamentosDoTerminalSemAChaveDoEquipamento"/>
   </testsuite>
-  <testsuite name="4. Operação do terminal / Painel ao vivo com recomendações" id="b1978d6f-0944-414b-8477-de130c6d8570" timestamp="2026-11-27T23:23:59.221Z" tests="2" failures="0" errors="0" time="0.015">
-    <testcase name="status 200" time="0.015" classname="4OperacaoDoTerminalPainelAoVivoComRecomendacoes"/>
-    <testcase name="tem recomendações" time="0.015" classname="4OperacaoDoTerminalPainelAoVivoComRecomendacoes"/>
+  <testsuite name="4. Operação do terminal / Painel ao vivo com recomendações" id="2d7da7b2-7bc2-4f65-9144-639c21ca8ffd" timestamp="2026-11-27T23:43:34.432Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="status 200" time="0.016" classname="4OperacaoDoTerminalPainelAoVivoComRecomendacoes"/>
+    <testcase name="tem recomendações" time="0.016" classname="4OperacaoDoTerminalPainelAoVivoComRecomendacoes"/>
   </testsuite>
-  <testsuite name="4. Operação do terminal / Próximas partidas" id="99e75b39-be69-41f6-a9c4-bb4ad4a18c26" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.004">
+  <testsuite name="4. Operação do terminal / Próximas partidas" id="0f330b1f-aa5c-4cd1-a8bd-26dedecb72ff" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.004">
     <testcase name="status 200" time="0.004" classname="4OperacaoDoTerminalProximasPartidas"/>
   </testsuite>
-  <testsuite name="4. Operação do terminal / Mudança de plataforma e atraso (avisa os passageiros)" id="a68dd2f4-d5fc-48bc-b572-d23eae876d46" timestamp="2026-11-27T23:23:59.221Z" tests="2" failures="0" errors="0" time="0.007">
+  <testsuite name="4. Operação do terminal / Mudança de plataforma e atraso (avisa os passageiros)" id="25f52c49-0069-4994-892b-c42f9be0b14b" timestamp="2026-11-27T23:43:34.432Z" tests="2" failures="0" errors="0" time="0.007">
     <testcase name="status 200" time="0.007" classname="4OperacaoDoTerminalMudancaDePlataformaEAtrasoAvisaOsPassageiros"/>
     <testcase name="nova plataforma" time="0.007" classname="4OperacaoDoTerminalMudancaDePlataformaEAtrasoAvisaOsPassageiros"/>
   </testsuite>
-  <testsuite name="4. Operação do terminal / Aviso para o setor B" id="13a870f8-266d-4d1b-bb16-dc497e8e66cf" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.004">
+  <testsuite name="4. Operação do terminal / Aviso para o setor B" id="648044bb-3e70-42d2-a9e7-cfee21345f0e" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.004">
     <testcase name="status 201" time="0.004" classname="4OperacaoDoTerminalAvisoParaOSetorB"/>
   </testsuite>
-  <testsuite name="4. Operação do terminal / Aviso com HTML é recusado" id="e6e137fc-92e9-4f6a-b40a-e8647f45fc33" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.001">
-    <testcase name="status 400" time="0.001" classname="4OperacaoDoTerminalAvisoComHtmlERecusado"/>
+  <testsuite name="4. Operação do terminal / Aviso com HTML é recusado" id="247070e5-cf9d-4b39-995b-6ba5a9561ce9" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="status 400" time="0.002" classname="4OperacaoDoTerminalAvisoComHtmlERecusado"/>
   </testsuite>
-  <testsuite name="4. Operação do terminal / Avisos enviados" id="86d853fe-8394-40bd-a447-2e96fcd8c25b" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.003">
+  <testsuite name="4. Operação do terminal / Avisos enviados" id="e507b466-0595-47e4-a8d6-2056a15adeda" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.003">
     <testcase name="status 200" time="0.003" classname="4OperacaoDoTerminalAvisosEnviados"/>
   </testsuite>
-  <testsuite name="4. Operação do terminal / Apagar aviso" id="22b49f13-6d6b-4e86-9418-5d09509f02cf" timestamp="2026-11-27T23:23:59.221Z" tests="1" failures="0" errors="0" time="0.003">
-    <testcase name="status 204" time="0.003" classname="4OperacaoDoTerminalApagarAviso"/>
+  <testsuite name="4. Operação do terminal / Apagar aviso" id="47cb36fc-bfbb-4642-bcc4-e2fdf97ca35c" timestamp="2026-11-27T23:43:34.432Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="status 204" time="0.002" classname="4OperacaoDoTerminalApagarAviso"/>
   </testsuite>
 </testsuites>
