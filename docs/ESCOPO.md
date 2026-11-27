@@ -1,0 +1,59 @@
+# Escopo do MVP: ClickBus Smart Journey
+
+Challenge 2026 · ClickBus · FIAP 3ESOA · Grupo XFive
+
+## O desafio
+
+Conectar o mundo digital (app) com o mundo físico (terminal rodoviário), tornando a experiência do passageiro fluida, rápida e inteligente.
+
+## O problema
+
+A ClickBus simplificou a compra da passagem, mas uma segunda jornada começa dentro do terminal: filas, a plataforma que ninguém sabe onde fica, mudanças de última hora e falta de orientação. Dois passageiros recebem a mesma mensagem ("seu ônibus sai às 20h") e vivem riscos completamente diferentes. Um chegou 30 minutos antes e está a 50 metros da plataforma. O outro chegou faltando 10 minutos, está do outro lado do terminal e ainda tem fila no caminho.
+
+Não falta informação. Falta contexto.
+
+## A solução
+
+O Smart Journey é uma camada que conecta passageiro, aplicativo e terminal em tempo real, em cinco passos:
+
+| Passo | O que acontece | Quem faz no MVP |
+|---|---|---|
+| **Chegou** | O terminal detecta a presença do passageiro | Catraca da entrada (ESP32) lê o QR Code da passagem |
+| **Entende** | Cruza viagem, localização e fluxo do terminal | API com os dados da passagem, a posição do passageiro e os contadores de pessoas |
+| **Prevê** | Calcula o Boarding Risk, o risco de perder o embarque | Motor de contexto da API |
+| **Orienta** | Mostra a melhor rota até a plataforma e avisa a operação | App do passageiro e painel da operação |
+| **Confirma** | Fecha o ciclo no embarque | Leitor de QR Code na plataforma (ESP32) |
+
+## Boarding Risk
+
+O risco compara o tempo que falta para a partida com o tempo que o passageiro ainda precisa para embarcar:
+
+```
+folga = minutos até a partida − (caminhada + fila na plataforma + 2 min para embarcar)
+risco = 100 / (1 + e^(folga / 2,5))
+```
+
+- **Caminhada:** menor caminho pelos setores do terminal até a plataforma (algoritmo de Dijkstra), a 75 m/min. Quem ainda está fora do terminal soma a distância até a entrada. Setores cheios pesam mais, então a rota desvia deles.
+- **Fila:** acima de 60% de lotação da plataforma, cada 10 pontos percentuais somam 1,5 min.
+- **Faixas:** baixo (abaixo de 40%), médio (de 40% a 69%) e alto (70% ou mais). Folga zero dá 50%. Faltando 3 minutos de folga, o risco passa de 75%.
+
+A fórmula é explicável de propósito: o app mostra ao passageiro o porquê do número ("você está a 700 m do terminal", "plataforma 12 com 82% de lotação"). Com dados reais de um terminal piloto, os pesos podem ser ajustados por um modelo treinado com o histórico de embarques.
+
+## O que o MVP entrega
+
+| Parte | Tecnologia | O que faz |
+|---|---|---|
+| Banco de dados | H2 (SQL) | 12 tabelas: terminal, setores, plataformas, viagens, passagens, posições, sensores, leituras, catracas e avisos |
+| API REST | Java, Jersey (JAX-RS), Grizzly, JDBC | Login com perfis, jornada do passageiro com risco e rota, painel da operação, eventos IoT |
+| App Android | Kotlin, Jetpack Compose, Retrofit | Passageiro: viagem, risco, rota no mapa do terminal, QR Code, avisos. Operação: terminal ao vivo, passageiros em risco, recomendações |
+| IoT | ESP32 no Wokwi, MQTT, Node-RED | Catraca de entrada, leitor de embarque e contadores de pessoas |
+
+**Perfis:** passageiro (usa o app para embarcar) e operador do terminal (acompanha o painel e manda avisos).
+
+## Fora do escopo do MVP
+
+Localização indoor real (beacons BLE ou Wi-Fi): no MVP, o setor vem da catraca ou é escolhido no app. Também ficam de fora visão computacional, gêmeo digital, notificação push com o app fechado e integração com a base real da ClickBus. Esses itens são o plano Enterprise do modelo de negócio.
+
+## Modelo de negócio
+
+SaaS B2B por terminal: R$ 30 mil de implantação, plano Smart a R$ 9.900 por mês (Boarding Risk, navegação, alertas e painel) e Enterprise a R$ 19.900 por mês (visão computacional, gêmeo digital, APIs e analytics). Dez terminais no Smart somam R$ 99 mil de receita recorrente mensal. Os valores são hipóteses para validar com um terminal piloto.

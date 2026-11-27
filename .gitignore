@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+*.iml
+target/
+build/
+.gradle/
+local.properties
+.kotlin/
+
+# Vídeos e arquivos do pitch (pesados, ficam fora do repositório)
+pitch/
