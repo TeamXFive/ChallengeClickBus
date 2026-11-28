@@ -205,12 +205,17 @@ private fun RiskCard(j: Journey) {
     val color = riskColor(j.risk.level)
     Panel(borderColor = color.copy(alpha = 0.6f)) {
         Eyebrow("Boarding Risk")
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(j.risk.score?.let { "$it%" } ?: "--", fontSize = 56.sp, fontWeight = FontWeight.Black, color = color)
-            Spacer(Modifier.width(12.dp))
-            Text(riskLabel(j.risk.level), color = color, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 14.dp))
+        if (j.risk.level == "BOARDED") {
+            // Depois do embarque não há mais risco para mostrar
+            Text("Embarcado", fontSize = 44.sp, fontWeight = FontWeight.Black, color = color, modifier = Modifier.padding(vertical = 8.dp))
+        } else {
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(j.risk.score?.let { "$it%" } ?: "--", fontSize = 56.sp, fontWeight = FontWeight.Black, color = color)
+                Spacer(Modifier.width(12.dp))
+                Text(riskLabel(j.risk.level), color = color, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 14.dp))
+            }
+            Meter(j.risk.score ?: 0, color)
         }
-        Meter(j.risk.score ?: 0, color)
         Spacer(Modifier.height(14.dp))
         Text(j.risk.recommendation, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(10.dp))
