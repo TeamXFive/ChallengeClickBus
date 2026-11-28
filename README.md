@@ -2,6 +2,8 @@
 
 Challenge 2026 · ClickBus · FIAP 3ESOA · Grupo XFive
 
+**Vídeo pitch:** https://youtu.be/GtF98oCykJg
+
 A ClickBus já simplificou a compra da passagem, mas a jornada não termina na compra. Dentro do terminal começa uma segunda jornada, com filas, plataforma difícil de achar e mudanças de última hora. O Smart Journey conecta o app ao terminal rodoviário e calcula, para cada passageiro, o **Boarding Risk**: a chance de perder o embarque, a partir de onde ele está, quanto tempo falta e como está o fluxo do terminal. Se existe risco, o app mostra a rota mais rápida até a plataforma e a operação do terminal recebe a recomendação do que fazer antes que o problema aconteça.
 
 | Passo | O que acontece |
